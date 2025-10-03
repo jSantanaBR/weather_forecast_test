@@ -21,7 +21,7 @@ Things you may want to cover:
 # GEMS
 * Added pry for debugging purposes
 * Added geocode and httpary for fecthing weather forecast
-* Rspec for basic testing, default from scaffold
+* Rspec for basic testing
 
 # SERVICES
 * Using api.open-meteo.com free for use with limits and do not require to set environment keys to use
