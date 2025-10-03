@@ -1,0 +1,33 @@
+<p style="color: green"><%= notice %></p>
+
+<h1>Forecasts</h1>
+
+<div id="forecasts">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Address</th>
+        <th>Zipcode</th>
+        <th>Cached</th>
+        <th>Created at</th>
+        <th>Updated at</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @forecasts.each do |forecast| %>
+        <tr>
+          <td><%= forecast.address %></td>
+          <td><%= forecast.zip %></td>
+          <td><%= forecast.cached %></td>
+          <td><%= forecast.created_at.strftime("%m/%d/%Y %H:%M") %></td>
+          <td><%= forecast.updated_at.strftime("%m/%d/%Y %H:%M") %></td>
+          <td><%= link_to "Show",  forecast %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+</div><br><br>
+
+<%= link_to "New forecast", new_forecast_path, class:'form-control' %>

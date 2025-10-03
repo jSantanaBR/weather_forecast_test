@@ -1,0 +1,38 @@
+<p style="color: green"><%= notice %></p>
+<div class="row" style="padding:10px;margin:10px">
+  <div class="card col-sm-6" style="padding:10px">
+    <%= render @forecast %>
+  </div>
+  <% if @cached_forecast.is_a?(Hash) %>
+    <div class="card col-sm-6" style="padding:10px">
+      <p class="card-text"><b>Current Temperature:</b> <%= @cached_forecast[:current_temp] %></p>
+      <p class="card-text"><b>High:</b><%= @cached_forecast[:high] %></p>
+      <p class="card-text"><b>Low:</b><%= @cached_forecast[:low] %></p>
+    </div>
+    <div class="card" style="padding:40px">
+      <h4>Forecast Next 7 days</h4>
+      <table class="table" style="border-style:solid">
+        <thead>
+          <tr>
+            <td>Date</td>
+            <td>Max</td>
+            <td>Min</td>
+          </tr>
+        </thead>
+        <tbody>
+          <% @cached_forecast[:forecast].each do |c| %>
+            <tr>
+              <td><%= c[:date] %></td>
+              <td><%= c[:temp_max] %></td>
+              <td><%= c[:temp_min] %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% end %>
+</div>
+<br><br>
+<div>
+  <%= link_to "Back to forecasts", forecasts_path, class:'form-control' %>
+</div>
